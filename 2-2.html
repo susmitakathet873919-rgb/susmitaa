@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Survey Form</title>
+</head>
+<body>
+    <h2>Survey Form</h2>
+
+    <form action="submit.php" method="POST">
+        <p>1. What is your favorite programming language?</p>
+        <input type="radio" name="language" value="HTML"> HTML
+        <input type="radio" name="language" value="CSS"> CSS
+        <input type="radio" name="language" value="JavaScript"> JavaScript
+        <br><br>
+
+        <p>2. Which tools have you used before?</p>
+        <input type="checkbox" name="tools" value="VS Code"> VS Code
+        <input type="checkbox" name="tools" value="Sublime Text"> Sublime Text
+        <input type="checkbox" name="tools" value="Notepad++"> Notepad++
+        <input type="checkbox" name="tools" value="Atom"> Atom
+        <br><br>
+
+        <p>3. Your current level:</p>
+        <select name="level">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+        <br><br>
+
+        <p>4. Write your comments:</p>
+        <textarea name="comments" rows="4" cols="30"></textarea>
+        <br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
