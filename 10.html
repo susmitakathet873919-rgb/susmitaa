@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IT Student Homepage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ================= CSS ================= -->
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+        }
+
+        /* ===== PAGE WRAPPER (CANVA STYLE) ===== */
+        .page-wrapper {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(to right, #f7f7f7, #ffffff);
+            overflow: hidden;
+        }
+
+        /* White overlay */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1;
+        }
+
+        /* ===== YELLOW DECORATIVE SHAPES ===== */
+        .shape {
+            position: absolute;
+            background: #f2c94c;
+            z-index: 2;
+        }
+
+        .shape-left-top {
+            width: 18px;
+            height: 120px;
+            top: 90px;
+            left: 50px;
+        }
+
+        .shape-left-bottom {
+            width: 18px;
+            height: 120px;
+            bottom: 100px;
+            left: 50px;
+        }
+
+        .shape-right {
+            width: 80px;
+            height: 320px;
+            right: 70px;
+            top: 150px;
+            border-radius: 40px;
+        }
+
+        /* ===== HEADER (HORIZONTAL TOPICS) ===== */
+        header {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #f2c94c;
+        }
+
+        .contact-btn {
+            background: #f2c94c;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* ===== CONTENT CARD ===== */
+        .content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h1, h2 {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 20px;
+        }
+
+        /* ===== TABLE ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background: #f2c94c;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* ===== FORM ===== */
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #111;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f2c94c;
+            color: black;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .shape-right {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+    <div class="overlay"></div>
+
+    <!-- Decorative Shapes -->
+    <div class="shape shape-left-top"></div>
+    <div class="shape shape-left-bottom"></div>
+    <div class="shape shape-right"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="logo">&lt;Qwerty/&gt;</div>
+
+        <nav>
+            <a href="#home">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact" class="contact-btn">Contact Me</a>
+        </nav>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="content">
+
+        <!-- HOME / ABOUT -->
+        <section id="home">
+            <h1>Web Programming Project</h1>
+            <p>
+                Name: <strong>YOUR NAME</strong><br>
+                Student ID: <strong>YOUR STUDENT ID</strong>
+            </p>
+            <p>
+                This website demonstrates my understanding of HTML5, CSS3,
+                and JavaScript concepts learned during this semester.
+            </p>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <ul>
+                <li>HTML5 & Semantic Tags</li>
+                <li>CSS3 (Box Model, Flexbox, Grid, Responsive Layout)</li>
+                <li>JavaScript (Variables, Functions, DOM, Events)</li>
+            </ul>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <p>
+                This homepage itself is a mini project created using
+                HTML, CSS, and JavaScript with a Canva-inspired layout.
+            </p>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <form id="contactForm">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message"></textarea>
+                <button type="submit">Send</button>
+            </form>
+            <p id="response"></p>
+        </section>
+
+    </div>
+
+    <footer>
+        © 2025 IT Student Web Programming Project
+    </footer>
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+    const form = document.getElementById("contactForm");
+    const response = document.getElementById("response");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        response.textContent = "Thank you! Your message has been sent.";
+        response.style.color = "green";
+    });
+</script>
+
+</body>
+</html>

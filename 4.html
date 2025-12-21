@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IT Student Homepage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ================= CSS3 ================= -->
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+        }
+
+        /* ===== PAGE WRAPPER ===== */
+        .page-wrapper {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(to right, #f7f7f7, #ffffff);
+            overflow: hidden;
+        }
+
+        /* White overlay */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1;
+        }
+
+        /* ===== Yellow Decorative Shapes ===== */
+        .shape {
+            position: absolute;
+            background: #f2c94c;
+            z-index: 2;
+        }
+
+        .shape-left-top {
+            width: 20px;
+            height: 120px;
+            top: 60px;
+            left: 60px;
+        }
+
+        .shape-left-bottom {
+            width: 20px;
+            height: 120px;
+            bottom: 80px;
+            left: 60px;
+        }
+
+        .shape-right {
+            width: 80px;
+            height: 320px;
+            right: 80px;
+            top: 120px;
+            border-radius: 40px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #111;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f2c94c;
+        }
+
+        /* ===== CONTENT CARD ===== */
+        .content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h1, h2 {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 20px;
+        }
+
+        /* ===== TABLE ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #f2c94c;
+        }
+
+        /* ===== FORM ===== */
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #111;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f2c94c;
+            color: black;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .shape-right {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+    <div class="overlay"></div>
+
+    <!-- Decorative Shapes -->
+    <div class="shape shape-left-top"></div>
+    <div class="shape shape-left-bottom"></div>
+    <div class="shape shape-right"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content">
+
+        <!-- HOME -->
+        <section id="home">
+            <h1>Web Programming Project</h1>
+            <p>
+                Name: <strong>YOUR NAME</strong><br>
+                Student ID: <strong>YOUR STUDENT ID</strong>
+            </p>
+            <p>
+                This homepage demonstrates the fundamentals of HTML5, CSS3,
+                and JavaScript learned during this semester.
+            </p>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                I am an IT student learning web development technologies such as
+                HTML, CSS, and JavaScript. This project showcases my basic
+                understanding of frontend web programming.
+            </p>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <ul>
+                <li>HTML5 & Semantic Tags</li>
+                <li>CSS3 (Box Model, Flexbox, Grid, Responsive Design)</li>
+                <li>JavaScript (Variables, Functions, DOM, Events)</li>
+            </ul>
+        </section>
+
+        <!-- SCHEDULE -->
+        <section id="schedule">
+            <h2>Weekly Study Schedule</h2>
+            <table>
+                <tr>
+                    <th>Day</th>
+                    <th>Topic</th>
+                    <th>Hours</th>
+                </tr>
+                <tr>
+                    <td>Monday</td>
+                    <td>HTML & CSS</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>Wednesday</td>
+                    <td>JavaScript</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>Friday</td>
+                    <td>Project Practice</td>
+                    <td>3</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <textarea id="message" placeholder="Your Message"></textarea>
+                <button type="submit">Submit</button>
+            </form>
+            <p id="response"></p>
+        </section>
+
+    </div>
+
+    <footer>
+        © 2025 IT Student Web Programming Project
+    </footer>
+</div>
+
+<!-- ================= JavaScript ================= -->
+<script>
+    // DOM Selection
+    const form = document.getElementById("contactForm");
+    const response = document.getElementById("response");
+
+    // Event Handling
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        // Simple DOM manipulation
+        response.textContent = "Thank you! Your message has been received.";
+        response.style.color = "green";
+    });
+</script>
+
+</body>
+</html>

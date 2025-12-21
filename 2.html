@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Web Programming Project - Slideshow</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #fffaf0;
+}
+
+/* Decorative yellow shapes */
+.bg-left,
+.bg-right {
+    position: fixed;
+    background: #f4c542;
+    z-index: -1;
+}
+
+.bg-left {
+    width: 18px;
+    height: 120px;
+    left: 30px;
+    top: 120px;
+}
+
+.bg-left.bottom {
+    top: auto;
+    bottom: 120px;
+}
+
+.bg-right {
+    width: 60px;
+    height: 260px;
+    right: 40px;
+    top: 200px;
+    border-radius: 30px;
+}
+
+/* Card layout */
+.card {
+    background: #fff;
+    width: 70%;
+    margin: 100px auto;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+/* Slideshow: hide all slides except active */
+.slide {
+    display: none;
+}
+
+.slide.active {
+    display: block;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #d19a00;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 16px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* Navigation */
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #d19a00;
+    font-weight: bold;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Links inside homepage section */
+.card a {
+    color: #d19a00;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="bg-left"></div>
+<div class="bg-left bottom"></div>
+<div class="bg-right"></div>
+
+<!-- PAGE 1 : COVER -->
+<section id="cover" class="card slide active">
+    <h1>Web Programming Project</h1>
+    <p><strong>Name:</strong> YOUR NAME</p>
+    <p><strong>Student ID:</strong> YOUR ID</p>
+    <br />
+    <p>HTML5 • CSS3 • JavaScript Fundamentals</p>
+
+    <nav>
+        <a href="#" onclick="nextSlide()">Start ➜</a>
+    </nav>
+</section>
+
+<!-- PAGE 2 : HOME WITH ALL TOPICS -->
+<section id="home" class="card slide">
+    <h2>Welcome</h2>
+    <p>Hello! Welcome to my personal website.</p>
+    <p>This website is designed to share information about me, my education, skills, and interests.</p>
+
+    <br />
+
+    <h2>Website Sections</h2>
+    <p><a href="#" onclick="goToSlide(2)">➤ About Me</a></p>
+    <p><a href="#" onclick="goToSlide(3)">➤ Education</a></p>
+    <p><a href="#" onclick="goToSlide(4)">➤ Skills</a></p>
+    <p><a href="#" onclick="goToSlide(5)">➤ Projects</a></p>
+    <p><a href="#" onclick="goToSlide(6)">➤ Hobbies</a></p>
+    <p><a href="#" onclick="goToSlide(7)">➤ Gallery</a></p>
+    <p><a href="#" onclick="goToSlide(8)">➤ Achievements</a></p>
+    <p><a href="#" onclick="goToSlide(9)">➤ Contact</a></p>
+
+    <nav>
+        <a href="#" onclick="prevSlide()">Back</a>
+        <a href="#" onclick="nextSlide()">Next</a>
+    </nav>
+</section>
+
+<!-- PAGE 3 : ABOUT -->
+<section id="about" class="card slide">
+    <h2>About Me</h2>
+    <p>My name is ________.</p>
+    <p>I am a student who loves learning new skills, especially technology and web development.</p>
+
+    <nav>
+        <a href="#" onclick="prevSlide()">Back</a>
+        <a href="#" onclick="nextSlide()">Next</a>
+    </nav>
+</section>
+
+<!-- PAGE 4 : EDUCATION -->
+<section id="education" class="card slide">
+    <h2>Education</h2>
+    <p>School: __________</p>
+    <p>Class / Grade: __________</p>
+    <p>Favorite Subject: __________</p>
+
+    <nav>
+        <a href="#" onclick="prevSlide()">Back</a>
+        <a href="#" onclick="nextSlide()">Next</a>
+    </nav>
+</section>
+
+<!-- PAGE 5 : SKILLS -->
+<section id="skills" class="card slide">
+    <h2>Skills</h2>
+    <p>• HTML</p>
+    <p>• CSS</p>
+    <p>• Basic Computer Knowledge</p>
+    <p>• Communication Skills</p>
+
+    <nav>
+        <a href="#" onclick="prevSlide()">Back</a>
+        <a href="#" onclick="nextSlide()">Next</a>
+    </nav>
+</section>
+
+<!-- PAGE 6 : PROJECTS -->
+<section id="projects" class="card slide">
+    <h2>Projects</h2>
+    <p>• Personal Website</p>
+    <p>• School Assignments</p>
+
+    <nav>
+        <a href="#" onclick="prevSlide()">Back</a>
+        <a href="#" onclick="nextSlide()">Next</a>
+    </nav>
+</section>
+
+<!-- PAGE 7 : HOBBIES -->
+<section id="hobbies" class="card slide">
+    <h2>Hobbies</h2>
+    <p>• Reading</p>
+    <p>• Sports</p>
+    <p>• Gaming</p>
+
+    <nav>
+        <a href="#" onclick="prevSlide()">Back</a>
+        <a href="#" onclick="nextSlide()">Next</a>
+    </nav>
+</section>
+
+<!-- PAGE 8 : GALLERY -->
+<section id="gallery" class="card slide">
+    <h2>Gallery</h2>
+    <p>Images will be added here.</p>
+
+    <nav>
+        <a href="#" onclick="prevSlide()">Back</a>
+        <a href="#" onclick="nextSlide()">Next</a>
+    </nav>
+</section>
+
+<!-- PAGE 9 : ACHIEVEMENTS -->
+<section id="achievements" class="card slide">
+    <h2>Achievements</h2>
+    <p>• Won school competition</p>
+    <p>• Completed online courses</p>
+
+    <nav>
+        <a href="#" onclick="prevSlide()">Back</a>
+        <a href="#" onclick="nextSlide()">Next</a>
+    </nav>
+</section>
+
+<!-- PAGE 10 : CONTACT -->
+<section id="contact" class="card slide">
+    <h2>Contact Me</h2>
+    <p>Email: example@email.com</p>
+    <p>Phone: 1234567890</p>
+
+    <nav>
+        <a href="#" onclick="prevSlide()">Back</a>
+        <a href="#" onclick="goToSlide(0)">Home</a>
+    </nav>
+</section>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+
+function showSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+    slides.forEach((slide) => slide.classList.remove('active'));
+    slides[index].classList.add('active');
+    currentSlide = index;
+}
+
+function nextSlide() {
+    if (currentSlide < slides.length - 1) {
+        showSlide(currentSlide + 1);
+    }
+}
+
+function prevSlide() {
+    if (currentSlide > 0) {
+        showSlide(currentSlide - 1);
+    }
+}
+
+function goToSlide(index) {
+    showSlide(index);
+}
+</script>
+
+</body>
+</html>
